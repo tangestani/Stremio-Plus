@@ -1,5 +1,19 @@
 # Stremio Plus
 
+> **About this fork.** This is an unofficial fork of
+> [LoZazaMastro/Stremio-Plus](https://github.com/LoZazaMastro/Stremio-Plus) 0.6.00
+> with one change merged: the high-bitrate streaming fix from
+> [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16) by
+> **Daniel Starikov ([@dstarikov](https://github.com/dstarikov))**, which has not
+> been merged upstream yet. All credit for the fix goes to him.
+>
+> High-bitrate direct and Debrid streams no longer fall into a buffering loop
+> after a couple of minutes. Read-ahead data is now held in memory by default,
+> and a new **Settings → Playback → Stream cache** option offers Memory (128 MB),
+> Memory (256 MB) or Storage (Disk). Build it the same way as upstream; see
+> [BUILDING.md](BUILDING.md). Once the PR is merged upstream, use the official
+> release instead.
+
 > **Stremio Plus 0.6.00.** Improved 4K HEVC hardware playback, HDR10 output, compatible Dolby Vision base-layer decoding, TrueHD/Atmos passthrough and playback-bar seeking. See the [changelog](CHANGELOG.md) and [build instructions](BUILDING.md).
 
 A native Stremio app for PlayStation 5, built around the way you watch on a TV.
