@@ -1,5 +1,22 @@
 # Stremio Plus
 
+> **About this fork.** This is a community-maintained continuation of
+> [LoZazaMastro/Stremio-Plus](https://github.com/LoZazaMastro/Stremio-Plus),
+> which is no longer actively maintained. It starts from the official 0.6.00
+> release and collects fixes and improvements from here on. Releases are on the
+> [Releases page](https://github.com/tangestani/Stremio-Plus/releases), and the
+> changes from upstream are listed under **Fork changes** in the
+> [changelog](CHANGELOG.md). Building works the same as upstream; see
+> [BUILDING.md](BUILDING.md).
+>
+> Credit for contributions merged from elsewhere:
+> - **High-bitrate streaming fix and Stream cache setting** by Daniel Starikov
+>   ([@dstarikov](https://github.com/dstarikov)), from upstream
+>   [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16).
+>
+> The original app and everything up to 0.6.00 are the work of LoZazaMastro and
+> the upstream contributors.
+
 > **Stremio Plus 0.6.00.** Improved 4K HEVC hardware playback, HDR10 output, compatible Dolby Vision base-layer decoding, TrueHD/Atmos passthrough and playback-bar seeking. See the [changelog](CHANGELOG.md) and [build instructions](BUILDING.md).
 
 A native Stremio app for PlayStation 5, built around the way you watch on a TV.
