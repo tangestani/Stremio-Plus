@@ -1,18 +1,21 @@
 # Stremio Plus
 
-> **About this fork.** This is an unofficial fork of
-> [LoZazaMastro/Stremio-Plus](https://github.com/LoZazaMastro/Stremio-Plus) 0.6.00
-> with one change merged: the high-bitrate streaming fix from
-> [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16) by
-> **Daniel Starikov ([@dstarikov](https://github.com/dstarikov))**, which has not
-> been merged upstream yet. All credit for the fix goes to him.
+> **About this fork.** This is a community-maintained continuation of
+> [LoZazaMastro/Stremio-Plus](https://github.com/LoZazaMastro/Stremio-Plus),
+> which is no longer actively maintained. It starts from the official 0.6.00
+> release and collects fixes and improvements from here on. Releases are on the
+> [Releases page](https://github.com/tangestani/Stremio-Plus/releases), and the
+> changes from upstream are listed under **Fork changes** in the
+> [changelog](CHANGELOG.md). Building works the same as upstream; see
+> [BUILDING.md](BUILDING.md).
 >
-> High-bitrate direct and Debrid streams no longer fall into a buffering loop
-> after a couple of minutes. Read-ahead data is now held in memory by default,
-> and a new **Settings → Playback → Stream cache** option offers Memory (128 MB),
-> Memory (256 MB) or Storage (Disk). Build it the same way as upstream; see
-> [BUILDING.md](BUILDING.md). Once the PR is merged upstream, use the official
-> release instead.
+> Credit for contributions merged from elsewhere:
+> - **High-bitrate streaming fix and Stream cache setting** by Daniel Starikov
+>   ([@dstarikov](https://github.com/dstarikov)), from upstream
+>   [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16).
+>
+> The original app and everything up to 0.6.00 are the work of LoZazaMastro and
+> the upstream contributors.
 
 > **Stremio Plus 0.6.00.** Improved 4K HEVC hardware playback, HDR10 output, compatible Dolby Vision base-layer decoding, TrueHD/Atmos passthrough and playback-bar seeking. See the [changelog](CHANGELOG.md) and [build instructions](BUILDING.md).
 

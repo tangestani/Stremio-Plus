@@ -1,5 +1,18 @@
 # Changelog
 
+# Fork changes
+
+Changes in [tangestani/Stremio-Plus](https://github.com/tangestani/Stremio-Plus)
+on top of the official 0.6.00 release. Upstream history follows below.
+
+## 0.6.00-pr16 - 2026-12-07
+
+- Fix buffering loops on high-bitrate direct and Debrid streams. Writing to the disk cache held the stream lock during slow PS5 storage flushes, which starved playback even with plenty of data buffered. Read-ahead data is now held in memory by default, disk I/O in Storage mode no longer blocks readers, and trailing chunks are kept for non-interleaved MP4 seeks. By Daniel Starikov ([@dstarikov](https://github.com/dstarikov)), upstream [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16).
+- Add **Settings → Playback → Stream cache**: Memory (128 MB, default), Memory (256 MB) or Storage (Disk). Also from PR #16.
+- Raise VLC network caching from 1.5 s to 3 s. Also from PR #16.
+
+# Upstream releases
+
 ## 0.6.00 - 2026-11-03
 
 - Integrate PR #11 with additional decoder, rendering, audio and shutdown corrections.
