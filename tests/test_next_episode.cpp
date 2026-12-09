@@ -163,16 +163,14 @@ struct AppProtocolTest {
         binge.url = "https://media.invalid/same-binge"; binge.binge_group = "same-binge";
         app.d_stream_list_ = {unrelated, provider, binge};
         app.d_stream_buckets_ = {app.d_stream_list_}; app.d_pending_ = 1; app.d_answered_ = 1;
-        app.detail_refresh_streams();
-        expect(app.dd_visible && !app.launch_visible && !app.watching(),
-               "the automatic next source asks before launching playback");
         const int launch_generation = app.w_gen_;
         app.detail_refresh_streams();
-        expect(app.dd_visible && app.w_gen_ == launch_generation && !app.autoplay_pending_,
-               "repeated source refresh does not replace or bypass the next-episode choice");
-        app.on_button(Btn::Cross);
-        expect(app.w_stream_.url == binge.url && app.launch_visible && app.w_gen_ == launch_generation + 1,
-               "confirming the choice launches the matching binge source exactly once");
+        expect(!app.dd_visible && app.launch_visible && app.w_gen_ == launch_generation + 1 &&
+               app.w_stream_.url == binge.url && !app.autoplay_pending_,
+               "autoplay starts the matching binge source from the beginning without a prompt");
+        app.detail_refresh_streams();
+        expect(!app.dd_visible && app.w_gen_ == launch_generation + 1 && app.w_stream_.url == binge.url,
+               "repeated source refresh does not restart or replace autoplay");
         g_tasks.stop();
         prepare(app); app.w_offline_ = true; app.view = "downloads";
         app.d_item_.id = "unrelated"; app.w_download_id_ = "local-one";

@@ -1160,7 +1160,7 @@ void App::watch_next_episode() {
 	if (local) {
 		const auto entry = downloads_.find(download_id);
 		if (entry && entry->state == DownloadState::Complete && entry->video_id == id && !entry->recovery_only)
-			play_download(download_id, false);
+			play_download(download_id, false, true);
 		return;
 	}
 	if (!detail_select_episode(id)) return;

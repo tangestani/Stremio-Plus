@@ -775,7 +775,7 @@ void App::detail_refresh_streams() {
 			autoplay_pending_ = false;
 			const auto row = std::find(d_view_.begin(), d_view_.end(), pick);
 			d_stream_sel = row == d_view_.end() ? 0 : int(row - d_view_.begin());
-			play_stream(d_stream_list_[pick], false);
+			play_stream(d_stream_list_[pick], false, true);
 		} else if (all) {
 			autoplay_pending_ = false;
 		}
@@ -942,7 +942,7 @@ void App::detail_button(Btn b) {
 // ---------------------------------------------------------------------------
 // Playing
 
-bool App::play_saved_stream(const Stream& stream) {
+bool App::play_saved_stream(const Stream& stream, bool auto_start) {
 	DownloadRequest request;
 	request.media_id = d_item_.id;
 	request.type = d_item_.type;
@@ -958,7 +958,7 @@ bool App::play_saved_stream(const Stream& stream) {
 	const auto entry = downloads_.find_matching(request);
 	if (!entry) return false;
 	if (entry->state == DownloadState::Complete || entry->playable_while_downloading) {
-		play_download(entry->id, entry->state != DownloadState::Complete);
+		play_download(entry->id, entry->state != DownloadState::Complete, auto_start);
 		return true;
 	}
 	const bool italian = settings_.ui_language == "it";
@@ -1063,12 +1063,16 @@ void App::saved_stream_tick() {
 	dirty("launch_status");
 }
 
-void App::play_stream(const Stream& st, bool transcode) {
+void App::play_stream(const Stream& st, bool transcode, bool auto_start) {
 	if (!st.playable()) {
 		show_toast(st.unsupported_reason.empty() ? "This source cannot be played on this device." : st.unsupported_reason, 8);
 		return;
 	}
-	if (!transcode && play_saved_stream(st)) return;
+	if (!transcode && play_saved_stream(st, auto_start)) return;
+	if (auto_start) {
+		start_stream_playback(st, transcode, 0);
+		return;
+	}
 	const std::string type = d_meta_loaded_ && !d_meta_.type.empty() ? d_meta_.type : d_item_.type;
 	std::string title = d_meta_loaded_ && !d_meta_.name.empty() ? d_meta_.name : d_item_.name;
 	if (d_series) for (const auto& video : d_meta_.videos) {

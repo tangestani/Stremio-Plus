@@ -602,7 +602,7 @@ void App::downloads_button(Btn button) {
     dirty_all();
 }
 
-void App::play_download(const std::string& id, bool progressive) {
+void App::play_download(const std::string& id, bool progressive, bool auto_start) {
     if (download_relocation_active()) {
         show_toast(settings_.ui_language == "it" ? "Spostamento dei download in corso." : "Moving downloads. Please wait.");
         return;
@@ -624,6 +624,10 @@ void App::play_download(const std::string& id, bool progressive) {
     if (!entry || entry->recovery_only) {
         // Keep the existing availability/error handling before offering a
         // playback action for a missing or unreadable entry.
+        start_download_playback(id, progressive, 0);
+        return;
+    }
+    if (auto_start) {
         start_download_playback(id, progressive, 0);
         return;
     }

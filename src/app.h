@@ -407,7 +407,7 @@ private:
 	void downloads_refresh();
 	void refresh_download_artwork();
 	void downloads_button(Btn b);
-	void play_download(const std::string& id, bool progressive = false);
+	void play_download(const std::string& id, bool progressive = false, bool auto_start = false);
 	void start_download_playback(const std::string& id, bool progressive, double start);
 	DownloadManager downloads_;
 	uint64_t download_revision_ = 0;
@@ -431,11 +431,11 @@ private:
 	void detail_button(Btn b);
 	void detail_close();
 	void detail_update_resume();
-	void play_stream(const Stream& st, bool transcode);
+	void play_stream(const Stream& st, bool transcode, bool auto_start = false);
 	void start_stream_playback(const Stream& st, bool transcode, double start);
 	void choose_playback_start(const std::string& title, double resume,
 	                           std::function<void(double)> chosen, bool live = false);
-	bool play_saved_stream(const Stream& stream);
+	bool play_saved_stream(const Stream& stream, bool auto_start = false);
 	void saved_stream_tick();
 	std::string saved_stream_download_;
 	int saved_stream_generation_ = 0;

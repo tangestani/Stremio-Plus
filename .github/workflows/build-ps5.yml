@@ -1,0 +1,60 @@
+name: Build PS5 app
+
+on:
+  push:
+    branches:
+      - codex/autoplay-next-start
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install build prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang-18 lld-18 llvm-18 libclang-rt-18-dev ccache \
+            cmake ninja-build meson pkg-config git curl wget zip unzip python3-venv \
+            autoconf automake libtool gettext autopoint bison flex patch xz-utils \
+            libsdl2-dev libfreetype-dev libcurl4-openssl-dev libssl-dev zlib1g-dev \
+            libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev \
+            libwebp-dev libfribidi-dev libegl-dev libgl-dev libgl1-mesa-dri ffmpeg
+
+      - name: Seed pinned source archives
+        run: |
+          mkdir -p .deps/vlc/dl
+          cp source-archives/nasm-2.16.03.tar.xz source-archives/freetype-2.13.3.tar.xz .deps/vlc/dl/
+
+      - name: Build native PS5 package
+        env:
+          BUILD_JOBS: "2"
+        run: ./build.sh ps5
+
+      - name: Write package checksums
+        run: |
+          cd dist
+          sha256sum PPSA74126.ffpfsc PPSA74126.zip PPSA74126/build-receipt.json > SHA256SUMS.txt
+
+      - name: Upload PS5 package and matching symbols
+        uses: actions/upload-artifact@v7
+        with:
+          name: Stremio-Plus-autoplay-PS5
+          if-no-files-found: error
+          path: |
+            dist/PPSA74126.ffpfsc
+            dist/PPSA74126.zip
+            dist/PPSA74126/build-receipt.json
+            dist/SHA256SUMS.txt
+            build/native/pie.elf
