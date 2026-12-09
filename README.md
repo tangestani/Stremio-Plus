@@ -244,10 +244,12 @@ the later bookmark is preserved until the required prefix has been recovered.
 
 When a series episode ends, an optional card shows the next episode's
 thumbnail, title, and number. Its countdown defaults to 15 seconds. Choose
-**Watch now** to open the start/resume choice or **Ignore** to dismiss the
-card; Circle also dismisses it. When the countdown reaches zero, the same
-choice opens and waits for confirmation before starting the next episode.
-Autoplay and the countdown duration can be changed in Settings.
+**Watch now** to continue immediately or **Ignore** to dismiss the card; Circle
+also dismisses it. When the countdown reaches zero, the app selects a playable
+source in this order: the same binge group when available, the same add-on,
+then the first playable source. It starts from the beginning without another
+prompt. Manual playback still offers the start/resume choice. Autoplay and the
+countdown duration can be changed in Settings.
 
 ## Video and display options
 

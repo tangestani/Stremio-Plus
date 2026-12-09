@@ -5,6 +5,13 @@
 Changes in [tangestani/Stremio-Plus](https://github.com/tangestani/Stremio-Plus)
 on top of the official 0.6.00 release. Upstream history follows below.
 
+## 0.6.00-pr16-autoplay - 2026-12-09
+
+- Make next-episode autoplay start the selected playable stream at the beginning
+  without reopening the manual start/resume confirmation. The explicit choice
+  remains for user-selected streams; automatic local-download playback follows
+  the same behavior.
+
 ## 0.6.00-pr16 - 2026-12-07
 
 - Fix buffering loops on high-bitrate direct and Debrid streams. Writing to the disk cache held the stream lock during slow PS5 storage flushes, which starved playback even with plenty of data buffered. Read-ahead data is now held in memory by default, disk I/O in Storage mode no longer blocks readers, and trailing chunks are kept for non-interleaved MP4 seeks. By Daniel Starikov ([@dstarikov](https://github.com/dstarikov)), upstream [PR #16](https://github.com/LoZazaMastro/Stremio-Plus/pull/16).
